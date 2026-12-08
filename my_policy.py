@@ -1,3 +1,4 @@
+
 """Part 2: your agent. Fill in the two TODOs below, then run:  python grade.py
 
 Every day the game calls pick(view), and the party walks to the place you return. It must be one
@@ -37,14 +38,16 @@ class Policy:
                 continue          # skip where you are, and places you cannot enter yet
             # TODO 1: if p is worth going to, add it:  targets.append(p)
             #         Hint: p.visited, p.kind and p.cleared tell you what you need.
+            if not p.visited or (p.kind in ("dungeon", "event", "gate") and not p.cleared):
+                targets.append(p)
 
         # Step 2. Keep the ones you can walk to, and go to the nearest.
         # TODO 2: delete the "# " (hash and space) at the start of the 4 lines below.
         #         In VS Code: select the 4 lines and press Ctrl+/ (Cmd+/ on a Mac).
-        # reachable = [p for p in targets if view.path_to(p.name)]
-        # if reachable:
-        #     best = min(reachable, key=lambda p: len(view.path_to(p.name)))
-        #     return view.path_to(best.name)[0]
+        reachable = [p for p in targets if view.path_to(p.name)]
+        if reachable:
+            best = min(reachable, key=lambda p: len(view.path_to(p.name)))
+            return view.path_to(best.name)[0]
 
         # Step 3. Nothing worth visiting? The party is too weak for the next boss, so grind for
         #         EXP and come back stronger (slide "Progress over the run"). farm() does it.
